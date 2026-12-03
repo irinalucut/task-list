@@ -41,11 +41,15 @@ function login(event){
                 Intră
             </button>
         </form>
-        <Ceas v-else />
+       
+        <div v-else>
+            <Ceas />
+        <br />
+        <button @click="isAuthenticated = false" class="w-full rounded-lg bg-brand py-2 font-semibold text-white mt-4">
+                Logout
+            </button>
+        </div>
 
-        <button @click= "isAuthentificated = false" class="w-full rounded-lg bg-brand py-2 font-semibold text-white">
-            Logout
-        </button>
 
     </main>
 </template>

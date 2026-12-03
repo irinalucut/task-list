@@ -8,7 +8,7 @@ onUnmounted(() => clearInterval(timerId))
 </script> 
 <template> 
     <div class = "text center">
-        <h2 class> text align </h2>
+        <h2 class> Ceas </h2>
     </div>
     
 </template>
