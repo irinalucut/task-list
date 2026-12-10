@@ -1,10 +1,11 @@
 <script setup>
 import { ref } from "vue"
 import Ceas from "./Ceas.vue"
+import TaskList from "./TaskList.vue"
 const title = "Task List"
 
 const CREDENTIALS = {
-    email: "irina@gmail.com",
+    email: "admin@gmail.com",
     password: "123456"
 }
 const isAuthentificated = ref(false)
