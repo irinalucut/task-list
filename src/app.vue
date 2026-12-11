@@ -5,7 +5,7 @@ import TaskList from "./TaskList.vue"
 const title = "Task List"
 
 const CREDENTIALS = {
-    email: "admin@gmail.com",
+    email: "irina@gmail.com",
     password: "123456"
 }
 const isAuthentificated = ref(false)
