@@ -65,6 +65,7 @@ function login() {
 
         <div v-else>
             <Ceas />
+            <TaskList />
             <br />
             <button @click="isAuthentificated = false"
                 class="w-full rounded-lg bg-brand py-2 font-semibold text-white mt-4">
