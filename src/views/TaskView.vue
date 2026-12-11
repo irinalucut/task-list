@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from "vue"
+import TaskItem from "../components/TaskItem.vue"
 const newTask = ref("")
 function addTaskToList() {
     tasks.value.push({
@@ -7,9 +8,20 @@ function addTaskToList() {
         title: newTask.value,
         done: false
     })
+    newTask.value = ""
 }
-function deleteTask(id) {
+
+function removeTaskFromList(id) {
     tasks.value = tasks.value.filter(task => task.id !== id)
+}
+function checkkey(event) {
+    if (event.key === "Escape") {
+        addTaskToList()
+    }
+    if (event.key === "Enter") {
+        addTaskToList()
+
+    }
 }
 
 const tasks = ref([
@@ -22,11 +34,12 @@ const tasks = ref([
 <template>
     <div class="text center">
         <h2 class> Task List </h2>
-    </div>
+    
 
     <input 
     type="text" 
     v-model="newTask" 
+    @keyup="checkkey($event)"
     placeholder="Adaugă un"
     class="mt-1 w-full rounded-lg border px-3 py-2" />
 
@@ -35,18 +48,18 @@ const tasks = ref([
     > 
     Adaugă task
     </button>
-        <ul>
-            <li v-for="task of tasks" :key="task.id">
-                {{ task.title }} - {{ task.id }} - {{ task.done ? "Done" : "Not done" }}
-            
-            <button
-            @click="deleteTask(task.id)"
-            class="ml-2 rounded-lg bg-red-400 py-1 px-2 text-white hover:bg-red-600">
-            <span class="bi bi-trash"></span>
-            Șterge task
+    <ul>
+        <li v-for="(task,index) in tasks" :key="task.id">
+            <TaskItem :task="task" :index="index" @remove="removeTaskFromList"/>
+
+        </li>
+    </ul>
+
+    <button @click="isAuthentificated = false"
+                class="w-full rounded-lg bg-brand py-2 font-semibold text-white mt-4">
+                Logout
             </button>
-            </li> 
-            </ul>
+</div>
         
 </template>
 <style scoped></style>
